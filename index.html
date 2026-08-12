@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>PokéDex</title>
+
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="./assets/icons/pokeball-icon.svg"
+        />
+
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="./assets/css/root.css" />
+        <link rel="stylesheet" href="./assets/css/layout.css" />
+        <link rel="stylesheet" href="./assets/css/components.css" />
+        <link rel="stylesheet" href="./assets/css/responsive.css" />
+
+        <script src="./assets/js/renderTemplate.js" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <div class="page-panel">
+            <header>
+                <div class="header-left">
+                    <img
+                        class="pokedex-logo"
+                        src="./assets/img/pokedex_logo.png"
+                        alt="PokéDex logo"
+                    />
+
+                </div>
+
+                <h1 class="visually-hidden">PokéDex</h1>
+            </header>
+
+            <main data-id="content">
+                <ul class="pokemonContainer" id="pokemonContainer"></ul>
+            </main>
+        </div>
+
+    </body>
+</html>
