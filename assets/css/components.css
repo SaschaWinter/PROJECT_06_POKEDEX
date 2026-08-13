@@ -27,22 +27,30 @@
 
 .pokemonCard--legendary {
     border-top-color: #f4c94a;
-    box-shadow: 0 0 0 2px #f4c94a, 0 8px 20px rgba(244, 201, 74, 0.35);
+    box-shadow:
+        0 0 0 2px #f4c94a,
+        0 8px 20px rgba(244, 201, 74, 0.35);
 }
 
 .pokemonCard--mythical {
     border-top-color: #ff9fce;
-    box-shadow: 0 0 0 2px #ff9fce, 0 8px 20px rgba(255, 159, 206, 0.35);
+    box-shadow:
+        0 0 0 2px #ff9fce,
+        0 8px 20px rgba(255, 159, 206, 0.35);
 }
 
 .pokemonCard--legendary:hover,
 .pokemonCard--legendary:focus-visible {
-    box-shadow: 0 0 0 2px #f4c94a, 0 14px 26px rgba(244, 201, 74, 0.45);
+    box-shadow:
+        0 0 0 2px #f4c94a,
+        0 14px 26px rgba(244, 201, 74, 0.45);
 }
 
 .pokemonCard--mythical:hover,
 .pokemonCard--mythical:focus-visible {
-    box-shadow: 0 0 0 2px #ff9fce, 0 14px 26px rgba(255, 159, 206, 0.45);
+    box-shadow:
+        0 0 0 2px #ff9fce,
+        0 14px 26px rgba(255, 159, 206, 0.45);
 }
 
 .rarity-star {
