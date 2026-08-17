@@ -1,14 +1,26 @@
 let pokemonData = [];
+let pokemonNameList = [];
 let offset = 0;
 const BATCH_SIZE = 20;
 
-const pokemonCache = new Map();
+const pokemonCache = {};
 
 const pokemonContainer = document.getElementById("pokemonContainer");
 const loadMoreButton = document.getElementById("loadMoreButton");
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
 const notFoundMessage = document.getElementById("notFoundMessage");
+const dialogElement = document.getElementById("pokemonDialog");
+const dialogContent = document.getElementById("dialogContent");
+
+async function loadPokemonNameList() {
+    const response = await fetch(
+        "https://pokeapi.co/api/v2/pokemon?limit=2000",
+    );
+    const data = await response.json();
+
+    pokemonNameList = data.results.map((entry) => entry.name);
+}
 
 async function loadPokemon() {
     const response = await fetch(
@@ -28,8 +40,8 @@ async function loadPokemon() {
 }
 
 async function fetchPokemonDetails(name) {
-    if (pokemonCache.has(name)) {
-        return pokemonCache.get(name);
+    if (pokemonCache[name]) {
+        return pokemonCache[name];
     }
 
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
@@ -40,9 +52,13 @@ async function fetchPokemonDetails(name) {
         name: capitalizeFirstLetter(data.name),
         image: data.sprites.other["official-artwork"].front_default,
         types: data.types.map((entry) => entry.type.name),
+        stats: data.stats.map((entry) => ({
+            name: entry.stat.name,
+            value: entry.base_stat,
+        })),
     };
 
-    pokemonCache.set(name, pokemon);
+    pokemonCache[name] = pokemon;
     return pokemon;
 }
 
@@ -82,12 +98,30 @@ function handleSearchInput() {
     }
 }
 
-function handleSearch() {
+async function handleSearch() {
     const query = searchInput.value.trim().toLowerCase();
-    const matches = pokemonData.filter((pokemon) =>
-        pokemon.name.toLowerCase().includes(query),
+    const matchingNames = pokemonNameList.filter((name) =>
+        name.includes(query),
     );
 
+    const matches = await Promise.all(matchingNames.map(fetchPokemonDetails));
+
+    addNewPokemonToData(matches);
+    renderSearchResults(matches);
+}
+
+function addNewPokemonToData(matches) {
+    matches.forEach((pokemon) => {
+        const alreadyKnown = pokemonData.some(
+            (entry) => entry.id === pokemon.id,
+        );
+        if (!alreadyKnown) {
+            pokemonData.push(pokemon);
+        }
+    });
+}
+
+function renderSearchResults(matches) {
     pokemonContainer.innerHTML = "";
     notFoundMessage.hidden = matches.length > 0;
 
@@ -97,4 +131,19 @@ function handleSearch() {
     });
 }
 
-loadPokemon();
+function openDialog(index) {
+    const pokemon = pokemonData[index];
+    dialogContent.innerHTML = createDialogContent(pokemon);
+    dialogElement.showModal();
+}
+
+function closeDialog() {
+    dialogElement.close();
+}
+
+async function init() {
+    await loadPokemonNameList();
+    await loadPokemon();
+}
+
+init();

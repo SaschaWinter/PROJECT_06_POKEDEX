@@ -31,6 +31,27 @@
                         src="./assets/img/pokedex_logo.png"
                         alt="PokéDex logo"
                     />
+
+                    <div class="search-bar">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search Pokémon..."
+                            oninput="handleSearchInput()"
+                        />
+
+                        <button
+                            class="search-button"
+                            id="searchButton"
+                            onclick="handleSearch()"
+                            disabled
+                        >
+                            <img
+                                src="./assets/icons/magnifying-glass.svg"
+                                alt=""
+                            />
+                        </button>
+                    </div>
                 </div>
 
                 <h1 class="visually-hidden">PokéDex</h1>
@@ -38,7 +59,31 @@
 
             <main data-id="content">
                 <ul class="pokemonContainer" id="pokemonContainer"></ul>
+
+                <p class="not-found" id="notFoundMessage" hidden>
+                    No Pokémon found.
+                </p>
+
+                <div class="load-more-wrapper">
+                    <button
+                        class="load-more-button"
+                        id="loadMoreButton"
+                        onclick="loadMore()"
+                    >
+                        Load More
+                    </button>
+                </div>
             </main>
         </div>
+
+        <dialog id="pokemonDialog">
+            <div class="dialog-content">
+                <button class="close-dialog-button" onclick="closeDialog()">
+                    &times;
+                </button>
+
+                <div id="dialogContent"></div>
+            </div>
+        </dialog>
     </body>
 </html>
