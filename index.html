@@ -76,13 +76,32 @@
             </main>
         </div>
 
-        <dialog id="pokemonDialog">
+        <dialog
+            id="pokemonDialog"
+            onclick="handleDialogBackdropClick(event)"
+            onclose="unlockBodyScroll()"
+        >
             <div class="dialog-content">
                 <button class="close-dialog-button" onclick="closeDialog()">
                     &times;
                 </button>
 
                 <div id="dialogContent"></div>
+
+                <div class="dialog-nav-row">
+                    <button
+                        class="dialog-nav-button prev-button"
+                        onclick="navigateDialog(-1)"
+                    >
+                        &#8592;
+                    </button>
+                    <button
+                        class="dialog-nav-button next-button"
+                        onclick="navigateDialog(1)"
+                    >
+                        &#8594;
+                    </button>
+                </div>
             </div>
         </dialog>
     </body>

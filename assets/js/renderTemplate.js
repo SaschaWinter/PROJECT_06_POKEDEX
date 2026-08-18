@@ -48,6 +48,11 @@ function createDialogContent(pokemon) {
         <div class="dialog-stats">
             ${pokemon.stats.map(createStatRow).join("")}
         </div>
+
+        <div class="dialog-evolution" id="evolutionSection">
+            <h3>Evolution chain</h3>
+            <p>Loading evolution chain…</p>
+        </div>
     `;
 }
 
@@ -64,4 +69,29 @@ function createStatRow(stat) {
             <span class="stat-value">${stat.value}</span>
         </div>
     `;
+}
+
+function createEvolutionChainHTML(evolutionPokemon) {
+    return evolutionPokemon
+        .map((pokemon, index) => {
+            const isLast = index === evolutionPokemon.length - 1;
+            return (
+                createEvolutionStage(pokemon) +
+                (isLast ? "" : createEvolutionArrow())
+            );
+        })
+        .join("");
+}
+
+function createEvolutionStage(pokemon) {
+    return /*html*/ `
+        <div class="evolution-stage">
+            <img src="${pokemon.image}" alt="${pokemon.name}">
+            <span>${pokemon.name}</span>
+        </div>
+    `;
+}
+
+function createEvolutionArrow() {
+    return /*html*/ `<span class="evolution-arrow">&#8594;</span>`;
 }

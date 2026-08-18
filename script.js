@@ -56,6 +56,7 @@ async function fetchPokemonDetails(name) {
             name: entry.stat.name,
             value: entry.base_stat,
         })),
+        speciesUrl: data.species.url,
     };
 
     pokemonCache[name] = pokemon;
@@ -131,14 +132,74 @@ function renderSearchResults(matches) {
     });
 }
 
+let currentDialogIndex = -1;
+const evolutionCache = {};
+
 function openDialog(index) {
-    const pokemon = pokemonData[index];
-    dialogContent.innerHTML = createDialogContent(pokemon);
+    currentDialogIndex = index;
+    showDialogPokemon();
     dialogElement.showModal();
+    lockBodyScroll();
+}
+
+function showDialogPokemon() {
+    const pokemon = pokemonData[currentDialogIndex];
+    dialogContent.innerHTML = createDialogContent(pokemon);
+    loadEvolutionChain(pokemon);
+}
+
+function navigateDialog(direction) {
+    const total = pokemonData.length;
+    currentDialogIndex = (currentDialogIndex + direction + total) % total;
+    showDialogPokemon();
 }
 
 function closeDialog() {
     dialogElement.close();
+}
+
+function handleDialogBackdropClick(event) {
+    if (event.target === dialogElement) {
+        closeDialog();
+    }
+}
+
+async function loadEvolutionChain(pokemon) {
+    if (evolutionCache[pokemon.speciesUrl]) {
+        showEvolutionChain(evolutionCache[pokemon.speciesUrl]);
+        return;
+    }
+
+    const speciesResponse = await fetch(pokemon.speciesUrl);
+    const speciesData = await speciesResponse.json();
+    const chainResponse = await fetch(speciesData.evolution_chain.url);
+    const chainData = await chainResponse.json();
+
+    const names = flattenEvolutionChain(chainData.chain);
+    evolutionCache[pokemon.speciesUrl] = names;
+    showEvolutionChain(names);
+}
+
+function flattenEvolutionChain(chainLink) {
+    const names = [chainLink.species.name];
+
+    if (chainLink.evolves_to.length > 0) {
+        names.push(...flattenEvolutionChain(chainLink.evolves_to[0]));
+    }
+
+    return names;
+}
+
+async function showEvolutionChain(names) {
+    const evolutionPokemon = await Promise.all(names.map(fetchPokemonDetails));
+    const evolutionSection = document.getElementById("evolutionSection");
+
+    if (!evolutionSection) return;
+
+    evolutionSection.innerHTML = `
+        <h3>Evolution chain</h3>
+        <div class="evolution-chain">${createEvolutionChainHTML(evolutionPokemon)}</div>
+    `;
 }
 
 async function init() {
