@@ -36,13 +36,17 @@
                         <input
                             type="text"
                             id="searchInput"
+                            data-id="search-input"
                             placeholder="Search Pokémon..."
+                            aria-label="Search Pokémon by name"
                             oninput="handleSearchInput()"
                         />
 
                         <button
                             class="search-button"
                             id="searchButton"
+                            data-id="search-button"
+                            aria-label="Search"
                             onclick="handleSearch()"
                             disabled
                         >
@@ -60,7 +64,12 @@
             <main data-id="content">
                 <ul class="pokemonContainer" id="pokemonContainer"></ul>
 
-                <p class="not-found" id="notFoundMessage" hidden>
+                <p
+                    class="not-found"
+                    id="notFoundMessage"
+                    data-id="not-found"
+                    hidden
+                >
                     No Pokémon found.
                 </p>
 
@@ -68,6 +77,8 @@
                     <button
                         class="load-more-button"
                         id="loadMoreButton"
+                        data-id="load-more-button"
+                        aria-label="Load more Pokémon"
                         onclick="loadMore()"
                     >
                         Load More
@@ -78,25 +89,36 @@
 
         <dialog
             id="pokemonDialog"
+            data-id="dialog"
+            aria-label="Pokémon details"
             onclick="handleDialogBackdropClick(event)"
             onclose="unlockBodyScroll()"
         >
             <div class="dialog-content">
-                <button class="close-dialog-button" onclick="closeDialog()">
+                <button
+                    class="close-dialog-button"
+                    data-id="close-dialog-button"
+                    aria-label="Close dialog"
+                    onclick="closeDialog()"
+                >
                     &times;
                 </button>
 
-                <div id="dialogContent"></div>
+                <div id="dialogContent" data-id="overlay-pokemon-name"></div>
 
                 <div class="dialog-nav-row">
                     <button
                         class="dialog-nav-button prev-button"
+                        data-id="prev-button"
+                        aria-label="Previous Pokémon"
                         onclick="navigateDialog(-1)"
                     >
                         &#8592;
                     </button>
                     <button
                         class="dialog-nav-button next-button"
+                        data-id="next-button"
+                        aria-label="Next Pokémon"
                         onclick="navigateDialog(1)"
                     >
                         &#8594;

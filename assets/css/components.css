@@ -259,6 +259,7 @@ dialog::backdrop {
     width: 200px;
     height: 200px;
     object-fit: contain;
+    margin-left: 30%;
 }
 
 .dialog-image--legendary {
@@ -280,6 +281,7 @@ dialog::backdrop {
     font-weight: 800;
     text-transform: uppercase;
     margin-top: 4px;
+    text-align: center;
 }
 
 .dialog-name .rarity-star {
